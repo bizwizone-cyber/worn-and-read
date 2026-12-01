@@ -29,7 +29,19 @@ export function PersonCard({ person }: { person: Person }) {
 export function ItemCard({ item }: { item: Item }) {
   return (
     <Link href={`/item/${item.slug}`} className="group block">
-      <CatalogueImage slug={item.slug} hue={item.hue} icon={item.category.slug} alt="" />
+      <CatalogueImage
+        slug={item.slug}
+        hue={item.hue}
+        icon={item.category.slug}
+        alt={item.image ? item.name : ""}
+        src={item.image?.src}
+      />
+      {item.image ? (
+        <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
+          {item.image.creator ? `${item.image.creator} · ` : ""}
+          {item.image.licence}
+        </p>
+      ) : null}
       <p className="kicker mt-3">{item.category.name}</p>
       <h3 className="display mt-1 text-2xl group-hover:text-primary">{item.name}</h3>
       <p className="mt-1 text-sm text-muted-foreground">

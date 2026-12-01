@@ -96,7 +96,7 @@ The Associates disclosure, including the UK programme wording, is in the footer 
 
 A production build uses Supabase when `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are set. Set `DATA_SOURCE=seed` to force the file in `src/data/seed`, which is also what `npm run dev` uses when you do not choose otherwise. The publishable key is the value the client expects. The legacy anon JWT works in the same variable if you prefer it.
 
-The schema is `supabase/migrations/20260101120000_init.sql`. `supabase/seed.sql` is generated from the same catalogue and can be run more than once: each row updates on its slug or link key.
+The schema is `supabase/migrations/20260101120000_init.sql`, then `supabase/migrations/20261201150000_item_images.sql`. `supabase/seed.sql` is generated from the same catalogue and can be run more than once: each row updates on its slug or link key.
 
 On the Supabase project:
 
@@ -131,5 +131,5 @@ The Amazon tag is already `webspace01-21`. Set `AMAZON_UK_TAG` only to replace i
 - Replace search URLs with exact product URLs, and ASINs, where you have them. Put the ASIN in `externalId` if you want it recorded. The helper will still add the tag.
 - Add Awin, Rakuten or Skimlinks ids when those accounts exist. No page edits.
 - Prices are indicative. Update `priceMinor` and `priceVerified` when you have a figure you trust, or leave the price off.
-- Swap placeholder drawings for licensed images by setting an image path later. The image component already lazy-loads a real `src` when one is provided.
+- Product photographs live on the item as `image`. `source` is `commons` (a file in `public/images/items/`, commercial-use free licence, that exact reference) or `affiliate_feed` (an https image from an Awin or Rakuten feed, licensed to affiliates). NC and ND licences are not used. The picture component prefixes the GitHub Pages base path and shows the credit.
 - Read an Unconfirmed row before you repeat it.

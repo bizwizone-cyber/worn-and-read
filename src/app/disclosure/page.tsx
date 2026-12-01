@@ -37,8 +37,9 @@ export default function DisclosurePage() {
           visible so it can be checked. It is not there to be quoted as fact.
         </p>
         <p>
-          Pictures are original placeholder drawings. Press photographs are not reproduced. When a real image
-          is added later, the same image component will lazy-load it.
+          Pictures are original placeholder drawings, except where an entry credits a freely licensed
+          photograph of that exact piece. Press photographs are not reproduced. A Commons credit sits under
+          the picture. An affiliate-feed product image can be stored on the same entry later; none are used yet.
         </p>
         <p>
           Couture, film costume, and one-offs are labelled as not for sale. A similar-style link says so in

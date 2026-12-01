@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import test from "node:test";
 import { assembleCatalog } from "../src/data/assemble";
 import { rawCatalog } from "../src/data/seed/catalog";
@@ -56,6 +57,35 @@ test("production builds prefer Supabase when credentials exist, otherwise the se
     "seed",
   );
   assert.equal(resolveDataSource({ NODE_ENV: "development" }), "seed");
+});
+
+test("watch photographs are the exact reference under a commercial free licence, or absent", () => {
+  const watches = rawCatalog.items.filter((item) => item.categorySlug === "watches");
+  const pictured = watches.filter((item) => item.image);
+  assert.deepEqual(
+    pictured.map((item) => item.slug),
+    ["rolex-submariner-6538"],
+  );
+  for (const item of pictured) {
+    const image = item.image;
+    assert.ok(image);
+    assert.equal(image.source, "commons");
+    assert.match(image.src, /^\/images\/items\/.+\.jpg$/);
+    assert.ok(existsSync(`public${image.src}`));
+    assert.match(image.licence, /^(CC0|CC BY|CC BY-SA|Public domain)/);
+    assert.doesNotMatch(image.licence, /NC|ND/);
+    assert.ok(image.creator);
+    assert.match(image.sourceUrl, /^https:\/\/commons\.wikimedia\.org\//);
+    assert.ok(image.attribution.length > 0);
+  }
+  for (const slug of [
+    "heuer-monaco-1133b",
+    "omega-seamaster-diver-300m-22208000",
+    "omega-seamaster-planet-ocean-29005091",
+    "roger-federer-rolex",
+  ]) {
+    assert.equal(watches.find((item) => item.slug === slug)?.image ?? null, null);
+  }
 });
 
 test("archive pieces do not pretend to be for sale", () => {

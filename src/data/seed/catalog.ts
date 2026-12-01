@@ -259,7 +259,30 @@ export const rawCatalog: RawCatalog = {
     { slug: "michelle-jason-wu-2013", name: "Jason Wu inaugural gown, 2013", brandSlug: "jason-wu", categorySlug: "dresses", summary: "Red chiffon and velvet gown for the 2013 inaugural balls.", description: "Jason Wu dressed Michelle Obama again for the 2013 inaugural balls, in a sleeveless red gown described by TIME as chiffon and velvet. Couture, not a retail style.", retailStatus: "archive", featured: false, verified: true, hue: 15 },
     { slug: "gaga-meat-dress", name: "Franc Fernandez meat dress", brandSlug: "franc-fernandez", categorySlug: "dresses", summary: "Raw-beef dress worn at the MTV Video Music Awards on 12 September 2010.", description: "Franc Fernandez made a dress, hat, boots and purse from raw flank steak, styled by Nicola Formichetti. Lady Gaga wore the dress to accept Video of the Year at the MTV Video Music Awards on 12 September 2010. It was worn once.", retailStatus: "archive", featured: false, verified: true, hue: 0 },
     { slug: "gaga-mcqueen-armadillo-shoes", name: "Alexander McQueen armadillo shoes", brandSlug: "alexander-mcqueen", categorySlug: "shoes", summary: "The shoes Gaga wore on arrival at the 2010 VMAs, before the meat dress.", description: "Lady Gaga arrived at the 2010 VMAs in an Alexander McQueen dress and the armadillo shoes associated with the house's 2010 collection, then changed. The shoes are an archive piece.", retailStatus: "archive", featured: false, verified: true, hue: 280 },
-    { slug: "rolex-submariner-6538", name: "Rolex Submariner ref. 6538", brandSlug: "rolex", categorySlug: "watches", summary: "Big-crown Submariner worn by Sean Connery in Dr. No (1962).", description: "Sean Connery wears a Rolex Submariner reference 6538 in Dr. No (1962), on a leather strap in that film. A striped fabric strap appears in later Connery films. The 6538 is a vintage reference. The links are current Submariners at UK retailers, labelled as a similar style.", retailStatus: "similar-only", featured: false, verified: true, hue: 200 },
+    {
+      slug: "rolex-submariner-6538",
+      name: "Rolex Submariner ref. 6538",
+      brandSlug: "rolex",
+      categorySlug: "watches",
+      summary: "Big-crown Submariner worn by Sean Connery in Dr. No (1962).",
+      description:
+        "Sean Connery wears a Rolex Submariner reference 6538 in Dr. No (1962), on a leather strap in that film. A striped fabric strap appears in later Connery films. The 6538 is a vintage reference. The links are current Submariners at UK retailers, labelled as a similar style.",
+      retailStatus: "similar-only",
+      featured: false,
+      verified: true,
+      hue: 200,
+      image: {
+        src: "/images/items/rolex-submariner-6538.jpg",
+        source: "commons",
+        licence: "CC BY-SA 4.0",
+        licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        attribution:
+          "Padded onto a plain background. The adapted photograph stays under CC BY-SA 4.0.",
+        sourceUrl:
+          "https://commons.wikimedia.org/wiki/File:Rolex_Submariner_ref._6538_detto_%22Coroncione%22_per_via_della_corona_di_carica_di_dimensioni_maggiorate,_risalente_alla_fine_degli_anni_Cinquanta..jpg",
+        creator: "EMore98",
+      },
+    },
     { slug: "anthony-sinclair-bond-suits", name: "Anthony Sinclair Bond suits", brandSlug: "anthony-sinclair", categorySlug: "tailoring", summary: "Conduit Street tailoring for Sean Connery's Bond, including Dr. No.", description: "Sean Connery's early Bond suits were cut by Anthony Sinclair of Conduit Street. This entry is that tailoring relationship, not one numbered suit.", retailStatus: "archive", featured: false, verified: true, hue: 190 },
     { slug: "tom-ford-skyfall", name: "Tom Ford tailoring in Skyfall", brandSlug: "tom-ford", categorySlug: "tailoring", summary: "Tom Ford suits made for Daniel Craig in Skyfall (2012).", description: "Tom Ford dressed Daniel Craig for Skyfall (2012). Style names and commission numbers are left off this record. Links are the current Tom Ford tailoring, marked as a similar style.", retailStatus: "similar-only", featured: false, verified: true, hue: 25 },
     { slug: "serena-nike-catsuit-2018", name: "Nike compression catsuit, French Open 2018", brandSlug: "nike", categorySlug: "sportswear", summary: "Black Nike catsuit Serena Williams wore at Roland-Garros in 2018.", description: "Serena Williams wore a black Nike compression catsuit at the 2018 French Open, beginning 29 May. She said the compression was for blood-clot risk after pregnancy. The French Tennis Federation later said the look would not be accepted the following year. The suit was custom. Links are Nike tennis clothes, not that specimen.", retailStatus: "similar-only", featured: false, verified: true, hue: 355 },

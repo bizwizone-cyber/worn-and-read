@@ -2,6 +2,8 @@ import { createClient } from "@supabase/supabase-js";
 import type { CatalogRepository } from "@/data/repository";
 import type {
   DatePrecision,
+  ImageSource,
+  ItemImage,
   LinkKind,
   PriceKind,
   RawCatalog,
@@ -59,6 +61,23 @@ function numNull(row: Row, key: string): number | null {
 
 function bool(row: Row, key: string): boolean {
   return Boolean(row[key]);
+}
+
+function itemImage(row: Row): ItemImage | null {
+  const source = strNull(row, "image_source");
+  if (!source) return null;
+  if (source !== "commons" && source !== "affiliate_feed") {
+    throw new Error(`Unknown image_source "${source}"`);
+  }
+  return {
+    src: str(row, "image_path"),
+    source: source as ImageSource,
+    licence: str(row, "image_licence"),
+    licenceUrl: strNull(row, "image_licence_url"),
+    attribution: str(row, "image_attribution"),
+    sourceUrl: str(row, "image_source_url"),
+    creator: strNull(row, "image_creator"),
+  };
 }
 
 export const supabaseRepository: CatalogRepository = {
@@ -166,6 +185,7 @@ export const supabaseRepository: CatalogRepository = {
         featured: bool(row, "featured"),
         verified: bool(row, "verified"),
         hue: Number(row.hue ?? 20),
+        image: itemImage(row),
       })),
       appearances: appearances.map((row) => ({
         slug: str(row, "slug"),

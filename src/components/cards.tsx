@@ -11,9 +11,15 @@ export function PersonCard({ person }: { person: Person }) {
         slug={person.slug}
         hue={person.hue}
         icon="person"
-        alt=""
-        label={initials(person.name)}
+        alt={person.image?.alt ?? ""}
+        label={person.image ? undefined : initials(person.name)}
+        src={person.image?.url}
       />
+      {person.image ? (
+        <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
+          {person.image.author} · {person.image.licence}
+        </p>
+      ) : null}
       <p className="kicker mt-3">{roleLabel(person.role)}</p>
       <h3 className="display mt-1 text-2xl group-hover:text-primary">{person.name}</h3>
       <p className="text-sm text-muted-foreground">
@@ -29,7 +35,18 @@ export function PersonCard({ person }: { person: Person }) {
 export function ItemCard({ item }: { item: Item }) {
   return (
     <Link href={`/item/${item.slug}`} className="group block">
-      <CatalogueImage slug={item.slug} hue={item.hue} icon={item.category.slug} alt="" />
+      <CatalogueImage
+        slug={item.slug}
+        hue={item.hue}
+        icon={item.category.slug}
+        alt={item.image?.alt ?? ""}
+        src={item.image?.url}
+      />
+      {item.image ? (
+        <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
+          {item.image.author} · {item.image.licence}
+        </p>
+      ) : null}
       <p className="kicker mt-3">{item.category.name}</p>
       <h3 className="display mt-1 text-2xl group-hover:text-primary">{item.name}</h3>
       <p className="mt-1 text-sm text-muted-foreground">
@@ -43,7 +60,13 @@ export function BookCard({ book }: { book: Book }) {
   const names = book.recommendations.map((row) => row.person.name);
   return (
     <Link href={`/book/${book.slug}`} className="group panel flex h-full flex-col p-4">
-      <CatalogueImage slug={book.slug} hue={book.hue} icon="book" alt="" />
+      <CatalogueImage
+        slug={book.slug}
+        hue={book.hue}
+        icon="book"
+        alt={book.image?.alt ?? ""}
+        src={book.image?.url}
+      />
       <p className="kicker mt-3">{book.author}</p>
       <h3 className="display mt-1 text-2xl group-hover:text-primary">{book.title}</h3>
       <p className="mt-2 text-sm text-muted-foreground">

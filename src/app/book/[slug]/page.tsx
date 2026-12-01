@@ -74,7 +74,14 @@ export default async function BookPage({ params }: { params: Promise<Params> }) 
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Books", href: "/books" }, { label: book.title }]} />
       <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr]">
         <div>
-          <CatalogueImage slug={book.slug} hue={book.hue} icon="book" alt={`Placeholder for ${book.title}`} eager />
+          <CatalogueImage
+            slug={book.slug}
+            hue={book.hue}
+            icon="book"
+            alt={book.image?.alt ?? `Placeholder for ${book.title}`}
+            src={book.image?.url}
+            eager
+          />
           <p className="kicker mt-4">{book.author}{book.year ? ` · ${book.year}` : ""}</p>
           <h1 className="display mt-3 text-5xl">{book.title}</h1>
           <p className="mt-4 max-w-2xl text-lg leading-8">{book.summary}</p>

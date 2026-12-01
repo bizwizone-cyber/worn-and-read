@@ -3,13 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BuyBox } from "@/components/buy-box";
-import { CatalogueImage } from "@/components/catalogue-image";
+import { CatalogueImage, ImageCredit } from "@/components/catalogue-image";
 import { ItemCard } from "@/components/cards";
 import { JsonLd } from "@/components/json-ld";
 import { VerifiedFlag } from "@/components/verified-flag";
 import { getCatalog, getItem } from "@/data";
 import { formatWhen } from "@/lib/format";
-import { absolute, breadcrumbLd } from "@/lib/seo";
+import { absolute, assetUrl, breadcrumbLd } from "@/lib/seo";
 import { buildAffiliateHref } from "@/lib/affiliate";
 
 type Params = { slug: string };
@@ -80,6 +80,7 @@ export default async function ItemPage({ params }: { params: Promise<Params> }) 
             description: item.description,
             category: item.category.name,
             url: absolute(`/item/${item.slug}`),
+            image: item.image ? assetUrl(item.image.url) : undefined,
             brand: item.brand ? { "@type": "Brand", name: item.brand.name } : undefined,
             offers: offers.length === 1 ? offers[0] : offers.length > 1 ? offers : undefined,
           },
@@ -99,9 +100,11 @@ export default async function ItemPage({ params }: { params: Promise<Params> }) 
             slug={item.slug}
             hue={item.hue}
             icon={item.category.slug}
-            alt={`Placeholder drawing for ${item.name}`}
+            alt={item.image?.alt ?? `Placeholder drawing for ${item.name}`}
+            src={item.image?.url}
             eager
           />
+          {item.image ? <ImageCredit image={item.image} /> : null}
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <VerifiedFlag verified={item.verified} />
             <Link href={`/category/${item.category.slug}`} className="text-sm hover:text-primary">

@@ -8,6 +8,20 @@ export type LinkKind = "exact" | "similar" | "search";
 
 export type PriceKind = "indicative" | "rrp" | "live" | "unknown";
 
+/** A self-hosted photograph. Absent fields mean the placeholder drawing stays. */
+export type HostedImage = {
+  /** Site path of the JPEG fallback, such as `/images/people/audrey-hepburn.jpg`. */
+  url: string;
+  alt: string;
+  /** Attribution required by the licence, including the author and any adaptation. */
+  credit: string;
+  licence: string;
+  licenceUrl: string;
+  author: string;
+  /** Page where the original file is published. */
+  sourceUrl: string;
+};
+
 export type RawPerson = {
   slug: string;
   name: string;
@@ -20,6 +34,7 @@ export type RawPerson = {
   featured: boolean;
   verified: boolean;
   hue: number;
+  image?: HostedImage | null;
 };
 
 export type RawBrand = {
@@ -28,6 +43,7 @@ export type RawBrand = {
   blurb: string;
   country: string;
   verified: boolean;
+  image?: HostedImage | null;
 };
 
 export type RawCategory = {
@@ -64,6 +80,7 @@ export type RawItem = {
   featured: boolean;
   verified: boolean;
   hue: number;
+  image?: HostedImage | null;
 };
 
 export type RawAppearance = {
@@ -109,6 +126,7 @@ export type RawBook = {
   featured: boolean;
   verified: boolean;
   hue: number;
+  image?: HostedImage | null;
 };
 
 export type RawRecommendation = {

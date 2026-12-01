@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { CatalogRepository } from "@/data/repository";
 import type {
   DatePrecision,
+  HostedImage,
   LinkKind,
   PriceKind,
   RawCatalog,
@@ -59,6 +60,21 @@ function numNull(row: Row, key: string): number | null {
 
 function bool(row: Row, key: string): boolean {
   return Boolean(row[key]);
+}
+
+/** Missing columns, or a null url, keep the placeholder. A partial row still renders. */
+function readImage(row: Row, altFallback: string): HostedImage | null {
+  const url = strNull(row, "image_url");
+  if (!url) return null;
+  return {
+    url,
+    alt: strNull(row, "image_alt") || altFallback,
+    credit: strNull(row, "image_credit") || "",
+    licence: strNull(row, "image_licence") || "",
+    licenceUrl: strNull(row, "image_licence_url") || "",
+    author: strNull(row, "image_author") || "",
+    sourceUrl: strNull(row, "image_source_url") || "",
+  };
 }
 
 export const supabaseRepository: CatalogRepository = {
@@ -127,6 +143,7 @@ export const supabaseRepository: CatalogRepository = {
         featured: bool(row, "featured"),
         verified: bool(row, "verified"),
         hue: Number(row.portrait_hue ?? 20),
+        image: readImage(row, str(row, "name")),
       })),
       brands: brands.map((row) => ({
         slug: str(row, "slug"),
@@ -134,6 +151,7 @@ export const supabaseRepository: CatalogRepository = {
         blurb: str(row, "blurb"),
         country: str(row, "country"),
         verified: bool(row, "verified"),
+        image: readImage(row, str(row, "name")),
       })),
       categories: categories.map((row) => ({
         slug: str(row, "slug"),
@@ -166,6 +184,7 @@ export const supabaseRepository: CatalogRepository = {
         featured: bool(row, "featured"),
         verified: bool(row, "verified"),
         hue: Number(row.hue ?? 20),
+        image: readImage(row, str(row, "name")),
       })),
       appearances: appearances.map((row) => ({
         slug: str(row, "slug"),
@@ -208,6 +227,7 @@ export const supabaseRepository: CatalogRepository = {
         featured: bool(row, "featured"),
         verified: bool(row, "verified"),
         hue: Number(row.hue ?? 20),
+        image: readImage(row, str(row, "title")),
       })),
       recommendations: recommendations.map((row) => ({
         bookSlug: idSlug(bookSlug, row.book_id, "book") as string,

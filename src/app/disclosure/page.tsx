@@ -37,8 +37,10 @@ export default function DisclosurePage() {
           visible so it can be checked. It is not there to be quoted as fact.
         </p>
         <p>
-          Pictures are original placeholder drawings. Press photographs are not reproduced. When a real image
-          is added later, the same image component will lazy-load it.
+          Pictures are original placeholder drawings unless an entry credits a freely licensed photograph.
+          Film stills, posters and retailer or Amazon product images are not used. A credit under the picture
+          names the photographer, the licence and the source page. If the database has no image columns yet,
+          the drawing stays.
         </p>
         <p>
           Couture, film costume, and one-offs are labelled as not for sale. A similar-style link says so in

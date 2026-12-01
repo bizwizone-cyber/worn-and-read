@@ -1,4 +1,5 @@
 import type { LinkKind, RawCatalog, RawLink } from "@/data/types";
+import { bookImages, brandImages, itemImages, personImages } from "@/data/seed/images";
 
 const q = (query: string) => encodeURIComponent(query);
 
@@ -379,3 +380,20 @@ export const rawCatalog: RawCatalog = {
     ...pricedBooks.flatMap((book) => bookLinks(book.slug, book.query, book.price)),
   ],
 };
+
+for (const person of rawCatalog.people) {
+  const image = personImages[person.slug];
+  if (image) person.image = image;
+}
+for (const item of rawCatalog.items) {
+  const image = itemImages[item.slug];
+  if (image) item.image = image;
+}
+for (const book of rawCatalog.books) {
+  const image = bookImages[book.slug];
+  if (image) book.image = image;
+}
+for (const brand of rawCatalog.brands) {
+  const image = brandImages[brand.slug];
+  if (image) brand.image = image;
+}

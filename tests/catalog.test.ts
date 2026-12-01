@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import test from "node:test";
 import { assembleCatalog } from "../src/data/assemble";
 import { rawCatalog } from "../src/data/seed/catalog";
@@ -56,6 +57,28 @@ test("production builds prefer Supabase when credentials exist, otherwise the se
     "seed",
   );
   assert.equal(resolveDataSource({ NODE_ENV: "development" }), "seed");
+});
+
+test("hosted photographs are commercial-use files, and missing ones stay empty", () => {
+  const allowed = /^(Public domain|CC0|CC BY|CC BY-SA)/;
+  const picturedPeople = rawCatalog.people.filter((person) => person.image);
+  assert.equal(picturedPeople.length, 21);
+  assert.equal(rawCatalog.people.find((person) => person.slug === "steve-mcqueen")?.image ?? null, null);
+  const picturedItems = rawCatalog.items.filter((item) => item.image);
+  assert.deepEqual(picturedItems.map((item) => item.slug), ["rolex-submariner-6538"]);
+  assert.equal(rawCatalog.books.filter((book) => book.image).length, 0);
+  assert.equal(rawCatalog.brands.filter((brand) => brand.image).length, 0);
+  for (const image of [...picturedPeople, ...picturedItems].map((row) => row.image!)) {
+    assert.match(image.licence, allowed);
+    assert.doesNotMatch(image.licence, /NC|ND/);
+    assert.match(image.url, /^\/images\/.+\.jpg$/);
+    assert.match(image.sourceUrl, /^https:\/\//);
+    assert.ok(image.author);
+    assert.ok(image.credit);
+    assert.ok(existsSync(`public${image.url}`));
+    assert.ok(existsSync(`public${image.url.replace(/\.jpg$/, ".webp")}`));
+    assert.ok(existsSync(`public${image.url.replace(/\.jpg$/, ".avif")}`));
+  }
 });
 
 test("archive pieces do not pretend to be for sale", () => {

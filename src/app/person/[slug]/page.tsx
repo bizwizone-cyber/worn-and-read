@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { CatalogueImage } from "@/components/catalogue-image";
+import { CatalogueImage, ImageCredit } from "@/components/catalogue-image";
 import { BookCard, PersonCard } from "@/components/cards";
 import { JsonLd } from "@/components/json-ld";
 import { VerifiedFlag } from "@/components/verified-flag";
 import { getCatalog, getPerson } from "@/data";
 import { formatWhen, initials, lifeDates, roleLabel } from "@/lib/format";
-import { absolute, breadcrumbLd } from "@/lib/seo";
+import { absolute, assetUrl, breadcrumbLd } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -66,6 +66,7 @@ export default async function PersonPage({ params }: { params: Promise<Params> }
             jobTitle: roleLabel(person.role),
             nationality: person.nationality,
             url: absolute(`/person/${person.slug}`),
+            image: person.image ? assetUrl(person.image.url) : undefined,
           },
         ]}
       />
@@ -73,14 +74,18 @@ export default async function PersonPage({ params }: { params: Promise<Params> }
         items={[{ label: "Home", href: "/" }, { label: "People", href: "/people" }, { label: person.name }]}
       />
       <div className="grid gap-8 md:grid-cols-[16rem_1fr]">
-        <CatalogueImage
-          slug={person.slug}
-          hue={person.hue}
-          icon="person"
-          label={initials(person.name)}
-          alt={`Placeholder portrait of ${person.name}`}
-          eager
-        />
+        <div>
+          <CatalogueImage
+            slug={person.slug}
+            hue={person.hue}
+            icon="person"
+            label={person.image ? undefined : initials(person.name)}
+            alt={person.image?.alt ?? `Placeholder portrait of ${person.name}`}
+            src={person.image?.url}
+            eager
+          />
+          {person.image ? <ImageCredit image={person.image} /> : null}
+        </div>
         <div>
           <p className="kicker">{roleLabel(person.role)} · {person.nationality}</p>
           <h1 className="display mt-3 text-5xl sm:text-6xl">{person.name}</h1>

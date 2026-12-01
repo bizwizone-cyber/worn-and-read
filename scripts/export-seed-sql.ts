@@ -18,6 +18,36 @@ function date(value: string | null): string {
   return value == null ? "null" : `${text(value)}::date`;
 }
 
+const imageColumns = [
+  "image_url",
+  "image_alt",
+  "image_credit",
+  "image_licence",
+  "image_licence_url",
+  "image_author",
+  "image_source_url",
+];
+
+function imageValues(image: {
+  url: string;
+  alt: string;
+  credit: string;
+  licence: string;
+  licenceUrl: string;
+  author: string;
+  sourceUrl: string;
+} | null | undefined): string[] {
+  return [
+    text(image?.url ?? null),
+    text(image?.alt ?? null),
+    text(image?.credit ?? null),
+    text(image?.licence ?? null),
+    text(image?.licenceUrl ?? null),
+    text(image?.author ?? null),
+    text(image?.sourceUrl ?? null),
+  ];
+}
+
 function upsert(table: string, columns: string[], values: string[], conflict: string): string {
   const conflictColumns = conflict.split(",").map((column) => column.trim());
   const updates = columns
@@ -60,8 +90,8 @@ for (const brand of rawCatalog.brands) {
   lines.push(
     upsert(
       "brands",
-      ["slug", "name", "blurb", "country", "verified"],
-      [text(brand.slug), text(brand.name), text(brand.blurb), text(brand.country), bool(brand.verified)],
+      ["slug", "name", "blurb", "country", "verified", ...imageColumns],
+      [text(brand.slug), text(brand.name), text(brand.blurb), text(brand.country), bool(brand.verified), ...imageValues(brand.image)],
       "slug",
     ),
   );
@@ -83,6 +113,7 @@ for (const person of rawCatalog.people) {
         "featured",
         "verified",
         "portrait_hue",
+        ...imageColumns,
       ],
       [
         text(person.slug),
@@ -96,6 +127,7 @@ for (const person of rawCatalog.people) {
         bool(person.featured),
         bool(person.verified),
         String(person.hue),
+        ...imageValues(person.image),
       ],
       "slug",
     ),
@@ -149,6 +181,7 @@ for (const item of rawCatalog.items) {
         "featured",
         "verified",
         "hue",
+        ...imageColumns,
       ],
       [
         text(item.slug),
@@ -161,6 +194,7 @@ for (const item of rawCatalog.items) {
         bool(item.featured),
         bool(item.verified),
         String(item.hue),
+        ...imageValues(item.image),
       ],
       "slug",
     ),
@@ -171,7 +205,7 @@ for (const book of rawCatalog.books) {
   lines.push(
     upsert(
       "books",
-      ["slug", "title", "author", "published_year", "summary", "featured", "verified", "hue"],
+      ["slug", "title", "author", "published_year", "summary", "featured", "verified", "hue", ...imageColumns],
       [
         text(book.slug),
         text(book.title),
@@ -181,6 +215,7 @@ for (const book of rawCatalog.books) {
         bool(book.featured),
         bool(book.verified),
         String(book.hue),
+        ...imageValues(book.image),
       ],
       "slug",
     ),

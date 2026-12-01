@@ -1,3 +1,6 @@
+import { publicSrc } from "@/lib/seo";
+import type { HostedImage } from "@/data/types";
+
 type Props = {
   slug: string;
   hue: number;
@@ -10,18 +13,24 @@ type Props = {
 
 export function CatalogueImage({ slug, hue, icon, alt, label, src, eager = false }: Props) {
   if (src) {
+    const jpeg = publicSrc(src);
+    const webp = jpeg.replace(/\.jpe?g$/i, ".webp");
+    const avif = jpeg.replace(/\.jpe?g$/i, ".avif");
     return (
-      // Static export has no image optimiser. Real photos, when added, use width, height and lazy loading.
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={src}
-        alt={alt}
-        width={800}
-        height={1000}
-        loading={eager ? "eager" : "lazy"}
-        decoding="async"
-        className="aspect-[4/5] w-full object-cover"
-      />
+      <picture>
+        <source srcSet={avif} type="image/avif" />
+        <source srcSet={webp} type="image/webp" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={jpeg}
+          alt={alt}
+          width={800}
+          height={1000}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          className="aspect-[4/5] w-full bg-[#d2d2d2] object-cover"
+        />
+      </picture>
     );
   }
 
@@ -51,6 +60,30 @@ export function CatalogueImage({ slug, hue, icon, alt, label, src, eager = false
         </text>
       ) : null}
     </svg>
+  );
+}
+
+export function ImageCredit({ image }: { image: HostedImage }) {
+  if (!image.credit && !image.licence) return null;
+  return (
+    <p className="mt-2 text-xs leading-5 text-muted-foreground">
+      {image.credit}{" "}
+      {image.licenceUrl ? (
+        <a href={image.licenceUrl} rel="noreferrer" target="_blank" className="underline-offset-2 hover:underline">
+          {image.licence}
+        </a>
+      ) : (
+        image.licence
+      )}
+      {image.sourceUrl ? (
+        <>
+          {" · "}
+          <a href={image.sourceUrl} rel="noreferrer" target="_blank" className="underline-offset-2 hover:underline">
+            Source
+          </a>
+        </>
+      ) : null}
+    </p>
   );
 }
 

@@ -25,7 +25,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(site.origin),
   title: {
     default: `${site.name} · UK catalogue`,
     template: `%s · ${site.name}`,

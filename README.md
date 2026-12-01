@@ -94,40 +94,36 @@ The Associates disclosure, including the UK programme wording, is in the footer 
 
 ## Database
 
-v1 reads the seed file. The Postgres schema is `supabase/migrations/20260101120000_init.sql`. `supabase/seed.sql` is generated from the same seed and is safe to load after the migration.
+A production build uses Supabase when `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are set. Set `DATA_SOURCE=seed` to force the file in `src/data/seed`, which is also what `npm run dev` uses when you do not choose otherwise. The publishable key is the value the client expects. The legacy anon JWT works in the same variable if you prefer it.
 
-On a Supabase project:
+The schema is `supabase/migrations/20260101120000_init.sql`. `supabase/seed.sql` is generated from the same catalogue and can be run more than once: each row updates on its slug or link key.
 
-1. Run the migration (SQL editor or `supabase db push`).
+On the Supabase project:
+
+1. Run the migration.
 2. Run `supabase/seed.sql`.
-3. Build with:
+3. Build with the URL and key in the environment. `npm run build` then reads Supabase. `DATA_SOURCE=seed npm run build` stays offline.
 
-```bash
-DATA_SOURCE=supabase \
-NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co \
-NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_ANON_KEY \
-npm run build
-```
-
-Row Level Security is on. `anon` and `authenticated` can select, and cannot insert. The tables are a public catalogue, not private user data. The anon key is safe to expose for reads. Do not use the service role key in the site.
+Row Level Security is enabled on every catalogue table. `anon` and `authenticated` may select. They have no insert, update, or delete grant, and there is no write policy. Do not use the service role key in the site.
 
 Search still runs in the app after the rows are loaded at build time. The migration adds `pg_trgm` indexes so a later SQL search can use them without a redesign of the pages.
 
 ## Deploy
 
-Set `NEXT_PUBLIC_SITE_URL` to the real origin, with no trailing slash, before the production build. Canonical URLs, Open Graph and the sitemap use it. If you leave it unset, they point at localhost.
+`NEXT_PUBLIC_SITE_URL` is the public address of the site, with no trailing slash. `NEXT_PUBLIC_BASE_PATH` is the path prefix. Leave the base path empty when a custom domain serves the site at the host root. For the GitHub Pages project site set:
 
-The Amazon tag is already the live Associates ID. Set `AMAZON_UK_TAG` only if you want a different one.
+```bash
+NEXT_PUBLIC_SITE_URL=https://bizwizone-cyber.github.io/worn-and-read
+NEXT_PUBLIC_BASE_PATH=/worn-and-read
+```
 
-**Vercel.** Import the repository. Framework preset: Next.js. Add `NEXT_PUBLIC_SITE_URL`. Vercel runs `next build` and serves the static export.
+Pages are generated with a trailing slash so GitHub Pages can serve each `index.html`.
 
-**Netlify.** `netlify.toml` is included. Build command `npm run build`, publish directory `out`. Add the same environment variable.
+The Amazon tag is already `webspace01-21`. Set `AMAZON_UK_TAG` only to replace it.
 
-**Cloudflare Pages.** Build command `npm run build`, output directory `out`, Node 22. Add `NEXT_PUBLIC_SITE_URL`.
+**GitHub Pages.** Enable Pages with GitHub Actions as the source. The **Publish static site** workflow runs on every push to `main`, from the Actions tab, and when a `repository_dispatch` of type `rebuild` is sent. It builds from Supabase with the project URL, the publishable key, the Amazon tag, and the Pages base path. After the catalogue changes in Supabase, send that dispatch (or run the workflow by hand) to publish the new data.
 
-**GitHub Pages.** Enable Pages with GitHub Actions as the source. Add a repository variable `SITE_URL` (for example `https://your-name.github.io` or your custom domain). Run the **Publish static site** workflow. The site is served from the root of the host. A project site in a subpath needs a `basePath` in `next.config.ts`, which this version does not set.
-
-Then point the domain's DNS at the host.
+**Vercel, Netlify, Cloudflare Pages.** Build command `npm run build`, output directory `out`. Set the Supabase URL and key, `NEXT_PUBLIC_SITE_URL`, and leave `NEXT_PUBLIC_BASE_PATH` empty for a root domain. `netlify.toml` publishes `out`.
 
 ## Before you call it finished in public
 

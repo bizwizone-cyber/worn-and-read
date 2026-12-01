@@ -5,6 +5,7 @@ import { useMemo, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { site } from "@/config/site";
 import { filterRecords, type SearchFacets, type SearchRecord } from "@/data/search";
 
 const typeLabels: Record<string, string> = {
@@ -61,7 +62,7 @@ export function SearchExplorer({
   return (
     <div>
       <form
-        action="/search"
+        action={`${site.basePath}/search/`}
         method="get"
         className="grid gap-3"
         onSubmit={(event) => {

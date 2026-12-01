@@ -3,6 +3,7 @@ import test from "node:test";
 import { assembleCatalog } from "../src/data/assemble";
 import { rawCatalog } from "../src/data/seed/catalog";
 import { buildSearchIndex, filterRecords } from "../src/data/search";
+import { resolveDataSource } from "../src/data/source";
 import { buildAffiliateHref } from "../src/lib/affiliate";
 
 const catalog = assembleCatalog(rawCatalog);
@@ -33,6 +34,28 @@ test("every Amazon link is amazon.co.uk and receives the UK tag", () => {
     const built = buildAffiliateHref(link);
     assert.equal(new URL(built.href).searchParams.get("tag"), "webspace01-21");
   }
+});
+
+test("production builds prefer Supabase when credentials exist, otherwise the seed", () => {
+  assert.equal(resolveDataSource({ NODE_ENV: "production" }), "seed");
+  assert.equal(
+    resolveDataSource({
+      NODE_ENV: "production",
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "publishable",
+    }),
+    "supabase",
+  );
+  assert.equal(
+    resolveDataSource({
+      NODE_ENV: "production",
+      DATA_SOURCE: "seed",
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "publishable",
+    }),
+    "seed",
+  );
+  assert.equal(resolveDataSource({ NODE_ENV: "development" }), "seed");
 });
 
 test("archive pieces do not pretend to be for sale", () => {

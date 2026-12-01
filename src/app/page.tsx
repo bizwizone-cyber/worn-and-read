@@ -3,6 +3,7 @@ import { AppearanceRow, BookCard, ItemCard, PersonCard } from "@/components/card
 import { JsonLd } from "@/components/json-ld";
 import { getCatalog } from "@/data";
 import { site } from "@/config/site";
+import { absolute } from "@/lib/seo";
 
 export default async function HomePage() {
   const catalog = await getCatalog();
@@ -27,7 +28,7 @@ export default async function HomePage() {
           inLanguage: "en-GB",
           potentialAction: {
             "@type": "SearchAction",
-            target: `${site.url}/search?q={search_term_string}`,
+            target: `${absolute("/search")}?q={search_term_string}`,
             "query-input": "required name=search_term_string",
           },
         }}

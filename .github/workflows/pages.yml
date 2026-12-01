@@ -1,9 +1,11 @@
 name: Publish static site
 
-# Run this after GitHub Pages is enabled and the SITE_URL repository variable is set.
-# It is manual so a normal push does not fail before Pages is turned on.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
+  repository_dispatch:
+    types: [rebuild]
 
 permissions:
   contents: read
@@ -26,9 +28,12 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
-          AMAZON_UK_TAG: ${{ vars.AMAZON_UK_TAG }}
-          DATA_SOURCE: seed
+          DATA_SOURCE: supabase
+          NEXT_PUBLIC_SUPABASE_URL: https://wawugumjzqbqoorbqlta.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable__KUXYfFdruu8NmETsipqFQ_4HS1_bSK
+          AMAZON_UK_TAG: webspace01-21
+          NEXT_PUBLIC_SITE_URL: https://bizwizone-cyber.github.io/worn-and-read
+          NEXT_PUBLIC_BASE_PATH: /worn-and-read
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

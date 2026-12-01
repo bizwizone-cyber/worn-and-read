@@ -160,6 +160,7 @@ create table public.affiliate_links (
   link_kind text not null,
   label text not null,
   verified boolean not null default false,
+  link_key text not null unique,
   created_at timestamptz not null default now(),
   constraint affiliate_links_one_target check (
     (item_id is not null and book_id is null)
@@ -194,6 +195,7 @@ create table public.person_relations (
   person_a_id bigint not null references public.people (id) on delete cascade,
   person_b_id bigint not null references public.people (id) on delete cascade,
   reason text not null,
+  relation_key text not null unique,
   created_at timestamptz not null default now(),
   constraint person_relations_distinct check (person_a_id <> person_b_id)
 );
@@ -251,5 +253,8 @@ create policy public_read on public.affiliate_links for select to anon, authenti
 create policy public_read on public.book_recommendations for select to anon, authenticated using (true);
 create policy public_read on public.person_relations for select to anon, authenticated using (true);
 
-revoke all on all tables in schema public from anon, authenticated;
+-- Read-only for the public API roles. No insert, update, or delete grant, and no
+-- write policy, so anon cannot mutate the catalogue even if a grant is inherited.
+revoke all on all tables in schema public from public, anon, authenticated;
+grant usage on schema public to anon, authenticated;
 grant select on all tables in schema public to anon, authenticated;

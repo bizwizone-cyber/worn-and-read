@@ -1,16 +1,14 @@
 import { assembleCatalog } from "@/data/assemble";
 import type { CatalogRepository } from "@/data/repository";
 import { seedRepository } from "@/data/seed-repository";
+import { resolveDataSource } from "@/data/source";
 import type { Book, Catalog, Item, Person } from "@/data/types";
 
 export async function getRepository(): Promise<CatalogRepository> {
-  const source = process.env.DATA_SOURCE?.trim() || "seed";
+  const source = resolveDataSource();
   if (source === "supabase") {
     const { supabaseRepository } = await import("@/data/supabase-repository");
     return supabaseRepository;
-  }
-  if (source !== "seed") {
-    throw new Error(`Unknown DATA_SOURCE "${source}". Use "seed" or "supabase".`);
   }
   return seedRepository;
 }

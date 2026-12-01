@@ -1,7 +1,10 @@
 import { site } from "@/config/site";
 
 export function absolute(path: string): string {
-  return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  const isFile = /\.[a-z0-9]+$/i.test(normalized);
+  const withSlash = isFile || normalized.endsWith("/") ? normalized : `${normalized}/`;
+  return `${site.url}${withSlash}`;
 }
 
 export function breadcrumbLd(items: { name: string; path: string }[]) {

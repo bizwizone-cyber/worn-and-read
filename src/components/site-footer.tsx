@@ -14,9 +14,11 @@ export function SiteFooter() {
           <p className="kicker">Catalogue</p>
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link href="/people">People</Link></li>
-            <li><Link href="/pieces">Pieces</Link></li>
-            <li><Link href="/books">Books</Link></li>
-            <li><Link href="/brands">Brands</Link></li>
+            <li><Link href="/pieces">Wears</Link></li>
+            <li><Link href="/ambassadorships">Ambassador</Link></li>
+            <li><Link href="/books">Reads</Link></li>
+            <li><Link href="/eats">Eats</Link></li>
+            <li><Link href="/goes">Goes</Link></li>
             <li><Link href="/search">Search</Link></li>
           </ul>
         </div>

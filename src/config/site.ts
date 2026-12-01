@@ -10,9 +10,9 @@ const origin =
 
 export const site = {
   name: "Worn & Read",
-  tagline: "What they wore, where they wore it, and the books they passed on.",
+  tagline: "What they wear, represent, read, eat, and where they go.",
   description:
-    "A United Kingdom catalogue of watches, clothes, shoes and books, tied to the films, courts, stages and carpets where public figures wore or recommended them.",
+    "A United Kingdom record of public figures: what they wear on screen and in public, the brands they represent, what they read, what they eat, and where they go.",
   /** Path prefix for GitHub Pages project sites. Empty when the site is served at the host root. */
   basePath,
   /** Host origin without the project path. Next prefixes basePath onto this for metadata. */

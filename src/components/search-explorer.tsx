@@ -15,6 +15,9 @@ const typeLabels: Record<string, string> = {
   book: "Books",
   brand: "Brands",
   appearance: "Appearances",
+  ambassadorship: "Ambassador",
+  meal: "Eats",
+  journey: "Goes",
 };
 
 export function SearchExplorer({

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AdSlot } from "@/components/ad-slot";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BuyBox } from "@/components/buy-box";
 import { CatalogueImage, ImageCredit } from "@/components/catalogue-image";
@@ -172,6 +173,7 @@ export default async function ItemPage({ params }: { params: Promise<Params> }) 
         </div>
         <BuyBox links={item.links} />
       </div>
+      <AdSlot placement="inarticle" />
 
       {sameBrand.length > 0 ? (
         <section className="mt-14">

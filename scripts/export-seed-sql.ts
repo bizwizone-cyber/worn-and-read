@@ -358,6 +358,76 @@ for (const relation of rawCatalog.relations) {
   );
 }
 
+for (const row of rawCatalog.ambassadorships) {
+  const source = row.sourceSlug
+    ? `(select id from public.media_sources where slug = ${text(row.sourceSlug)})`
+    : "null";
+  lines.push(
+    upsert(
+      "ambassadorships",
+      ["slug", "person_id", "brand_id", "title", "summary", "start_year", "end_year", "media_source_id", "verified"],
+      [
+        text(row.slug),
+        `(select id from public.people where slug = ${text(row.personSlug)})`,
+        `(select id from public.brands where slug = ${text(row.brandSlug)})`,
+        text(row.title),
+        text(row.summary),
+        num(row.startYear),
+        num(row.endYear),
+        source,
+        bool(row.verified),
+      ],
+      "slug",
+    ),
+  );
+}
+
+for (const row of rawCatalog.meals) {
+  const source = row.sourceSlug
+    ? `(select id from public.media_sources where slug = ${text(row.sourceSlug)})`
+    : "null";
+  lines.push(
+    upsert(
+      "meals",
+      ["slug", "person_id", "name", "kind", "place", "summary", "media_source_id", "verified"],
+      [
+        text(row.slug),
+        `(select id from public.people where slug = ${text(row.personSlug)})`,
+        text(row.name),
+        text(row.kind),
+        text(row.place),
+        text(row.summary),
+        source,
+        bool(row.verified),
+      ],
+      "slug",
+    ),
+  );
+}
+
+for (const row of rawCatalog.journeys) {
+  const source = row.sourceSlug
+    ? `(select id from public.media_sources where slug = ${text(row.sourceSlug)})`
+    : "null";
+  lines.push(
+    upsert(
+      "journeys",
+      ["slug", "person_id", "name", "kind", "place", "summary", "media_source_id", "verified"],
+      [
+        text(row.slug),
+        `(select id from public.people where slug = ${text(row.personSlug)})`,
+        text(row.name),
+        text(row.kind),
+        text(row.place),
+        text(row.summary),
+        source,
+        bool(row.verified),
+      ],
+      "slug",
+    ),
+  );
+}
+
 lines.push("commit;", "");
 
 const target = new URL("../supabase/seed.sql", import.meta.url);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Fraunces, Outfit } from "next/font/google";
+import { AdSlot } from "@/components/ad-slot";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/config/site";
@@ -66,9 +67,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
+        <div className="mx-auto w-full max-w-6xl px-4">
+          <AdSlot placement="leaderboard" />
+        </div>
         <main id="content" className="flex-1">
           {children}
         </main>
+        <div className="h-16 md:hidden" aria-hidden="true" />
         <SiteFooter />
       </body>
     </html>

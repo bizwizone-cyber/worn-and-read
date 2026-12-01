@@ -3,7 +3,9 @@ import type { CatalogRepository } from "@/data/repository";
 import type {
   DatePrecision,
   HostedImage,
+  JourneyKind,
   LinkKind,
+  MealKind,
   PriceKind,
   RawCatalog,
   RetailStatus,
@@ -36,6 +38,23 @@ async function table(name: string): Promise<Row[]> {
     throw new Error(`Supabase read failed for ${name}: ${error.message}`);
   }
   return (data ?? []) as Row[];
+}
+
+/** New tables are empty until the owner applies the migration. */
+async function tableOptional(name: string): Promise<Row[]> {
+  try {
+    return await table(name);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    if (
+      message.includes("does not exist") ||
+      message.includes("Could not find") ||
+      message.includes("schema cache")
+    ) {
+      return [];
+    }
+    throw error;
+  }
 }
 
 function str(row: Row, key: string): string {
@@ -93,6 +112,9 @@ export const supabaseRepository: CatalogRepository = {
       recommendations,
       relations,
       occasions,
+      ambassadorships,
+      meals,
+      journeys,
     ] = await Promise.all([
       table("people"),
       table("brands"),
@@ -106,6 +128,9 @@ export const supabaseRepository: CatalogRepository = {
       table("book_recommendations"),
       table("person_relations"),
       table("occasion_types"),
+      tableOptional("ambassadorships"),
+      tableOptional("meals"),
+      tableOptional("journeys"),
     ]);
 
     const personSlug = new Map(people.map((row) => [Number(row.id), str(row, "slug")]));
@@ -243,6 +268,37 @@ export const supabaseRepository: CatalogRepository = {
         a: idSlug(personSlug, row.person_a_id, "person") as string,
         b: idSlug(personSlug, row.person_b_id, "person") as string,
         reason: str(row, "reason"),
+      })),
+      ambassadorships: ambassadorships.map((row) => ({
+        slug: str(row, "slug"),
+        personSlug: idSlug(personSlug, row.person_id, "person") as string,
+        brandSlug: idSlug(brandSlug, row.brand_id, "brand") as string,
+        title: str(row, "title"),
+        summary: str(row, "summary"),
+        startYear: numNull(row, "start_year"),
+        endYear: numNull(row, "end_year"),
+        sourceSlug: idSlug(sourceSlug, row.media_source_id, "source"),
+        verified: bool(row, "verified"),
+      })),
+      meals: meals.map((row) => ({
+        slug: str(row, "slug"),
+        personSlug: idSlug(personSlug, row.person_id, "person") as string,
+        name: str(row, "name"),
+        kind: str(row, "kind") as MealKind,
+        place: strNull(row, "place"),
+        summary: str(row, "summary"),
+        sourceSlug: idSlug(sourceSlug, row.media_source_id, "source"),
+        verified: bool(row, "verified"),
+      })),
+      journeys: journeys.map((row) => ({
+        slug: str(row, "slug"),
+        personSlug: idSlug(personSlug, row.person_id, "person") as string,
+        name: str(row, "name"),
+        kind: str(row, "kind") as JourneyKind,
+        place: strNull(row, "place"),
+        summary: str(row, "summary"),
+        sourceSlug: idSlug(sourceSlug, row.media_source_id, "source"),
+        verified: bool(row, "verified"),
       })),
     };
   },

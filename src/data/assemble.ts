@@ -1,10 +1,13 @@
 import type {
   AffiliateLink,
+  Ambassadorship,
   Appearance,
   Book,
   BookRecommendation,
   Catalog,
   Item,
+  Journey,
+  Meal,
   Person,
   PersonRef,
   RawCatalog,
@@ -99,6 +102,28 @@ export function assembleCatalog(raw: RawCatalog): Catalog {
   const appearancesForItem = (slug: string) =>
     appearances.filter((appearance) => appearance.item.slug === slug);
 
+  const ambassadorships: Ambassadorship[] = raw.ambassadorships.map((row) => ({
+    ...row,
+    person: personRef(row.personSlug),
+    brand: {
+      slug: must(brandsBySlug.get(row.brandSlug), `brand ${row.brandSlug}`).slug,
+      name: must(brandsBySlug.get(row.brandSlug), `brand ${row.brandSlug}`).name,
+    },
+    source: sourceRef(row.sourceSlug),
+  }));
+
+  const meals: Meal[] = raw.meals.map((row) => ({
+    ...row,
+    person: personRef(row.personSlug),
+    source: sourceRef(row.sourceSlug),
+  }));
+
+  const journeys: Journey[] = raw.journeys.map((row) => ({
+    ...row,
+    person: personRef(row.personSlug),
+    source: sourceRef(row.sourceSlug),
+  }));
+
   const people: Person[] = raw.people
     .slice()
     .sort((a, b) => a.sortName.localeCompare(b.sortName, "en-GB"))
@@ -106,6 +131,9 @@ export function assembleCatalog(raw: RawCatalog): Catalog {
       ...person,
       appearances: appearancesForPerson(person.slug),
       recommendations: recommendations.filter((row) => row.person.slug === person.slug),
+      ambassadorships: ambassadorships.filter((row) => row.person.slug === person.slug),
+      meals: meals.filter((row) => row.person.slug === person.slug),
+      journeys: journeys.filter((row) => row.person.slug === person.slug),
       related: raw.relations
         .filter((relation) => relation.a === person.slug || relation.b === person.slug)
         .map((relation) => ({
@@ -148,5 +176,8 @@ export function assembleCatalog(raw: RawCatalog): Catalog {
     retailers: raw.retailers,
     appearances,
     occasions: raw.occasions.slice().sort((a, b) => a.sortOrder - b.sortOrder),
+    ambassadorships,
+    meals,
+    journeys,
   };
 }

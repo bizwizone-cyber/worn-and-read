@@ -1,3 +1,6 @@
+import { publicSrc } from "@/lib/seo";
+import type { ItemImage } from "@/data/types";
+
 type Props = {
   slug: string;
   hue: number;
@@ -11,16 +14,16 @@ type Props = {
 export function CatalogueImage({ slug, hue, icon, alt, label, src, eager = false }: Props) {
   if (src) {
     return (
-      // Static export has no image optimiser. Real photos, when added, use width, height and lazy loading.
+      // Static export has no image optimiser. Photographs use a fixed 4:5 frame.
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={src}
+        src={publicSrc(src)}
         alt={alt}
         width={800}
         height={1000}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
-        className="aspect-[4/5] w-full object-cover"
+        className="aspect-[4/5] w-full bg-[#d2d2d2] object-contain"
       />
     );
   }
@@ -51,6 +54,32 @@ export function CatalogueImage({ slug, hue, icon, alt, label, src, eager = false
         </text>
       ) : null}
     </svg>
+  );
+}
+
+export function ImageCredit({ image }: { image: ItemImage }) {
+  const sourceLabel = image.source === "commons" ? "Wikimedia Commons" : "Affiliate product image";
+  return (
+    <p className="mt-2 text-xs leading-5 text-muted-foreground">
+      {image.creator
+        ? image.source === "commons"
+          ? `Photograph by ${image.creator}. `
+          : `${image.creator}. `
+        : null}
+      {image.licenceUrl ? (
+        <a href={image.licenceUrl} rel="noreferrer" target="_blank" className="underline-offset-2 hover:underline">
+          {image.licence}
+        </a>
+      ) : (
+        image.licence
+      )}
+      {". "}
+      <a href={image.sourceUrl} rel="noreferrer" target="_blank" className="underline-offset-2 hover:underline">
+        {sourceLabel}
+      </a>
+      {". "}
+      {image.attribution}
+    </p>
   );
 }
 

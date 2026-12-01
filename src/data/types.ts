@@ -8,6 +8,26 @@ export type LinkKind = "exact" | "similar" | "search";
 
 export type PriceKind = "indicative" | "rrp" | "live" | "unknown";
 
+/**
+ * commons: a photograph we host, from Wikimedia Commons or another commercial-use
+ * free licence (public domain, CC0, CC BY, CC BY-SA). Not NC, not ND.
+ * affiliate_feed: a product image URL from an Awin or Rakuten feed, licensed to
+ * affiliates. Unused until a feed is connected.
+ */
+export type ImageSource = "commons" | "affiliate_feed";
+
+export type ItemImage = {
+  /** Site path (`/images/...`) for Commons, or an https URL for an affiliate feed. */
+  src: string;
+  source: ImageSource;
+  licence: string;
+  licenceUrl: string | null;
+  /** Shown with the picture. Commons credits name the photographer and the adaptation. */
+  attribution: string;
+  sourceUrl: string;
+  creator: string | null;
+};
+
 export type RawPerson = {
   slug: string;
   name: string;
@@ -64,6 +84,7 @@ export type RawItem = {
   featured: boolean;
   verified: boolean;
   hue: number;
+  image?: ItemImage | null;
 };
 
 export type RawAppearance = {

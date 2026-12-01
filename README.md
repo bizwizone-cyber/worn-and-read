@@ -96,7 +96,7 @@ The Associates disclosure, including the UK programme wording, is in the footer 
 
 A production build uses Supabase when `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are set. Set `DATA_SOURCE=seed` to force the file in `src/data/seed`, which is also what `npm run dev` uses when you do not choose otherwise. The publishable key is the value the client expects. The legacy anon JWT works in the same variable if you prefer it.
 
-The schema is `supabase/migrations/20260101120000_init.sql`, then `supabase/migrations/20261201160000_hosted_images.sql`. `supabase/seed.sql` is generated from the same catalogue and can be run more than once: each row updates on its slug or link key. Image columns may be null. The pages then keep the placeholder drawing.
+The schema is `supabase/migrations/20260101120000_init.sql`, then `supabase/migrations/20261201160000_hosted_images.sql`, then `supabase/migrations/20261201170000_fix_item_images.sql`. The last one drops unused item columns (`image_path`, `image_source`, `image_attribution`, `image_creator`) left by an earlier draft. The site reads `image_url` and the credit columns. `supabase/seed.sql` is generated from the same catalogue and can be run more than once: each row updates on its slug or link key. Image columns may be null. The pages then keep the placeholder drawing.
 
 On the Supabase project:
 

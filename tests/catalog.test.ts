@@ -81,6 +81,22 @@ test("hosted photographs are commercial-use files, and missing ones stay empty",
   }
 });
 
+test("ambassadorships, meals, and journeys carry sources when confirmed", () => {
+  assert.ok(catalog.ambassadorships.length >= 3);
+  assert.ok(catalog.meals.length >= 2);
+  assert.ok(catalog.journeys.length >= 2);
+  for (const row of catalog.ambassadorships) {
+    assert.ok(row.title.length > 0);
+    assert.ok(row.brand.slug);
+    if (row.verified) assert.ok(row.source);
+  }
+  for (const row of [...catalog.meals, ...catalog.journeys]) {
+    if (row.verified) assert.ok(row.source);
+  }
+  const federer = catalog.people.find((person) => person.slug === "roger-federer");
+  assert.ok(federer?.ambassadorships.some((row) => row.brand.slug === "rolex"));
+});
+
 test("archive pieces do not pretend to be for sale", () => {
   const archives = catalog.items.filter((item) => item.retailStatus === "archive");
   assert.ok(archives.length > 0);

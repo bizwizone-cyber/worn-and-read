@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AdSlot } from "@/components/ad-slot";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CatalogueImage, ImageCredit } from "@/components/catalogue-image";
 import { BookCard, PersonCard } from "@/components/cards";
@@ -8,6 +9,7 @@ import { JsonLd } from "@/components/json-ld";
 import { VerifiedFlag } from "@/components/verified-flag";
 import { getCatalog, getPerson } from "@/data";
 import { formatWhen, initials, lifeDates, roleLabel } from "@/lib/format";
+import { ambassadorSentence } from "@/lib/ambassador";
 import { absolute, assetUrl, breadcrumbLd } from "@/lib/seo";
 
 type Params = { slug: string };
@@ -94,8 +96,16 @@ export default async function PersonPage({ params }: { params: Promise<Params> }
         </div>
       </div>
 
-      <section className="mt-12">
-        <h2 className="display text-4xl">What they wore</h2>
+      <nav className="mt-10 flex gap-5 overflow-x-auto border-y border-border py-3 text-sm" aria-label="On this page">
+        <a href="#wears">Wears</a>
+        <a href="#ambassador">Ambassador For</a>
+        <a href="#reads">Reads</a>
+        <a href="#eats">Eats</a>
+        <a href="#goes">Goes</a>
+      </nav>
+
+      <section id="wears" className="mt-12 scroll-mt-8">
+        <h2 className="display text-4xl">Wears</h2>
         {groups.length === 0 ? (
           <p className="mt-4 text-muted-foreground">No clothes or objects on this record yet. The reading list may be the point.</p>
         ) : (
@@ -141,8 +151,43 @@ export default async function PersonPage({ params }: { params: Promise<Params> }
         )}
       </section>
 
-      <section className="mt-12">
-        <h2 className="display text-4xl">Books</h2>
+      <AdSlot placement="inarticle" />
+
+      <section id="ambassador" className="mt-12 scroll-mt-8">
+        <h2 className="display text-4xl">Ambassador For</h2>
+        {person.ambassadorships.length === 0 ? (
+          <p className="mt-4 text-muted-foreground">No public ambassador or partner role is on this record.</p>
+        ) : (
+          <ul className="mt-6 divide-y divide-border border-y border-border">
+            {person.ambassadorships.map((row) => (
+              <li key={row.slug} className="py-5">
+                <h3 className="text-xl">{ambassadorSentence(person.name, row.brand.name, row.title)}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{row.summary}</p>
+                <p className="mt-2 text-sm">
+                  <Link href={`/brand/${row.brand.slug}`} className="hover:underline">
+                    {row.brand.name}
+                  </Link>
+                  {row.startYear ? ` · ${row.startYear}${row.endYear ? `–${row.endYear}` : ""}` : ""}
+                  {row.source ? (
+                    <>
+                      {" · "}
+                      <a href={row.source.url} rel="noreferrer" target="_blank" className="hover:underline">
+                        {row.source.name}
+                      </a>
+                    </>
+                  ) : null}
+                </p>
+                <div className="mt-2">
+                  <VerifiedFlag verified={row.verified} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section id="reads" className="mt-12 scroll-mt-8">
+        <h2 className="display text-4xl">Reads</h2>
         {books.length === 0 ? (
           <p className="mt-4 text-muted-foreground">No recommendation is recorded here.</p>
         ) : (
@@ -173,6 +218,57 @@ export default async function PersonPage({ params }: { params: Promise<Params> }
             ))}
           </ul>
         ) : null}
+      </section>
+
+      <section id="eats" className="mt-12 scroll-mt-8">
+        <h2 className="display text-4xl">Eats</h2>
+        {person.meals.length === 0 ? (
+          <p className="mt-4 text-muted-foreground">Nothing on the table is recorded here yet.</p>
+        ) : (
+          <ul className="mt-6 divide-y divide-border border-y border-border">
+            {person.meals.map((meal) => (
+              <li key={meal.slug} className="py-5">
+                <p className="kicker">{meal.kind}</p>
+                <h3 className="mt-1 text-xl">
+                  <Link href="/eats" className="hover:underline">
+                    {meal.name}
+                  </Link>
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{meal.summary}</p>
+                <div className="mt-2">
+                  <VerifiedFlag verified={meal.verified} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section id="goes" className="mt-12 scroll-mt-8">
+        <h2 className="display text-4xl">Goes</h2>
+        {person.journeys.length === 0 ? (
+          <p className="mt-4 text-muted-foreground">No destination is recorded here yet.</p>
+        ) : (
+          <ul className="mt-6 divide-y divide-border border-y border-border">
+            {person.journeys.map((journey) => (
+              <li key={journey.slug} className="py-5">
+                <p className="kicker">{journey.kind}</p>
+                <h3 className="mt-1 text-xl">
+                  <Link href="/goes" className="hover:underline">
+                    {journey.name}
+                  </Link>
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {journey.place ? `${journey.place}. ` : ""}
+                  {journey.summary}
+                </p>
+                <div className="mt-2">
+                  <VerifiedFlag verified={journey.verified} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {relatedPeople.length > 0 ? (

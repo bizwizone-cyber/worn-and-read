@@ -1,6 +1,6 @@
 import type { Catalog } from "@/data/types";
 
-export type SearchType = "person" | "item" | "book" | "appearance" | "brand";
+export type SearchType = "person" | "item" | "book" | "appearance" | "brand" | "ambassadorship" | "meal" | "journey";
 
 export type SearchRecord = {
   id: string;
@@ -112,6 +112,60 @@ export function buildSearchIndex(catalog: Catalog): {
       occasions: "",
       hue: 30,
       verified: brand.verified,
+    });
+  }
+
+  for (const row of catalog.ambassadorships) {
+    records.push({
+      id: `ambassador-${row.slug}`,
+      type: "ambassadorship",
+      title: `${row.person.name} · ${row.brand.name}`,
+      href: `/person/${row.person.slug}#ambassador`,
+      kicker: row.title,
+      detail: row.summary,
+      haystack: `${row.person.name} ${row.brand.name} ${row.title} ${row.summary}`.toLowerCase(),
+      personSlugs: row.person.slug,
+      brandSlugs: row.brand.slug,
+      categorySlugs: "",
+      occasions: "",
+      hue: row.person.hue,
+      verified: row.verified,
+    });
+  }
+
+  for (const meal of catalog.meals) {
+    records.push({
+      id: `meal-${meal.slug}`,
+      type: "meal",
+      title: meal.name,
+      href: `/person/${meal.person.slug}#eats`,
+      kicker: meal.kind,
+      detail: meal.summary,
+      haystack: `${meal.name} ${meal.summary} ${meal.person.name} ${meal.place ?? ""}`.toLowerCase(),
+      personSlugs: meal.person.slug,
+      brandSlugs: "",
+      categorySlugs: "",
+      occasions: "",
+      hue: meal.person.hue,
+      verified: meal.verified,
+    });
+  }
+
+  for (const journey of catalog.journeys) {
+    records.push({
+      id: `journey-${journey.slug}`,
+      type: "journey",
+      title: journey.name,
+      href: `/person/${journey.person.slug}#goes`,
+      kicker: journey.kind,
+      detail: journey.summary,
+      haystack: `${journey.name} ${journey.summary} ${journey.person.name} ${journey.place ?? ""}`.toLowerCase(),
+      personSlugs: journey.person.slug,
+      brandSlugs: "",
+      categorySlugs: "",
+      occasions: "",
+      hue: journey.person.hue,
+      verified: journey.verified,
     });
   }
 

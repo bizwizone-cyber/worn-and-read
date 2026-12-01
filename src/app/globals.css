@@ -54,25 +54,25 @@
   color-scheme: light;
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-outfit), "Segoe UI", sans-serif;
-  --background: #f3eee4;
-  --foreground: #1c1612;
-  --card: #faf6ef;
-  --card-foreground: #1c1612;
-  --popover: #faf6ef;
-  --popover-foreground: #1c1612;
-  --primary: #8e1d2c;
-  --primary-foreground: #fff8f4;
-  --secondary: #efe4d2;
-  --secondary-foreground: #1c1612;
-  --muted: #efe6d8;
-  --muted-foreground: #5c5146;
-  --accent: #efe4d2;
-  --accent-foreground: #1c1612;
-  --destructive: #8e1d2c;
-  --border: #ddcfbb;
-  --input: #ddcfbb;
-  --ring: #8e1d2c;
-  --radius: 0.35rem;
+  --background: #ffffff;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --primary: #141414;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f6f4;
+  --secondary-foreground: #141414;
+  --muted: #f5f5f3;
+  --muted-foreground: #5c5c5c;
+  --accent: #f5f5f3;
+  --accent-foreground: #141414;
+  --destructive: #8d1d1d;
+  --border: #e6e6e3;
+  --input: #e6e6e3;
+  --ring: #141414;
+  --radius: 0;
 }
 
 [data-theme="luxury"] {
@@ -183,6 +183,48 @@
   }
   .hairline {
     border-color: var(--border);
+  }
+  .ad-slot {
+    margin-block: 2.5rem;
+  }
+  .ad-label {
+    margin-bottom: 0.4rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .ad-frame {
+    display: grid;
+    place-items: center;
+    border: 1px dashed var(--border);
+    background: var(--muted);
+  }
+  .ad-frame-leaderboard {
+    min-height: 100px;
+  }
+  .ad-frame-rectangle {
+    min-height: 250px;
+  }
+  .ad-placeholder {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(16rem, 22rem);
+    gap: 1.25rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .ad-frame-leaderboard {
+    min-height: 90px;
   }
 }
 

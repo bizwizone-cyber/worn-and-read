@@ -146,6 +146,44 @@ export type RawRelation = {
   reason: string;
 };
 
+export type MealKind = "restaurant" | "dish" | "product";
+
+export type JourneyKind = "place" | "hotel" | "destination";
+
+export type RawAmbassadorship = {
+  slug: string;
+  personSlug: string;
+  brandSlug: string;
+  title: string;
+  summary: string;
+  startYear: number | null;
+  endYear: number | null;
+  sourceSlug: string | null;
+  verified: boolean;
+};
+
+export type RawMeal = {
+  slug: string;
+  personSlug: string;
+  name: string;
+  kind: MealKind;
+  place: string | null;
+  summary: string;
+  sourceSlug: string | null;
+  verified: boolean;
+};
+
+export type RawJourney = {
+  slug: string;
+  personSlug: string;
+  name: string;
+  kind: JourneyKind;
+  place: string | null;
+  summary: string;
+  sourceSlug: string | null;
+  verified: boolean;
+};
+
 export type RawCatalog = {
   people: RawPerson[];
   brands: RawBrand[];
@@ -159,6 +197,9 @@ export type RawCatalog = {
   recommendations: RawRecommendation[];
   relations: RawRelation[];
   occasions: { slug: string; label: string; sortOrder: number }[];
+  ambassadorships: RawAmbassadorship[];
+  meals: RawMeal[];
+  journeys: RawJourney[];
 };
 
 export type PersonRef = {
@@ -218,9 +259,28 @@ export type BookRecommendation = {
   book: { slug: string; title: string; author: string; hue: number };
 };
 
+export type Ambassadorship = RawAmbassadorship & {
+  person: PersonRef;
+  brand: BrandRef;
+  source: SourceRef;
+};
+
+export type Meal = RawMeal & {
+  person: PersonRef;
+  source: SourceRef;
+};
+
+export type Journey = RawJourney & {
+  person: PersonRef;
+  source: SourceRef;
+};
+
 export type Person = RawPerson & {
   appearances: Appearance[];
   recommendations: BookRecommendation[];
+  ambassadorships: Ambassadorship[];
+  meals: Meal[];
+  journeys: Journey[];
   related: { person: PersonRef; reason: string }[];
 };
 
@@ -246,4 +306,7 @@ export type Catalog = {
   retailers: RawRetailer[];
   appearances: Appearance[];
   occasions: RawCatalog["occasions"];
+  ambassadorships: Ambassadorship[];
+  meals: Meal[];
+  journeys: Journey[];
 };

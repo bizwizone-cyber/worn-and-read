@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body), "Segoe UI", sans-serif;
+  --font-mono: var(--font-outfit), ui-monospace, monospace;
+  --font-heading: var(--font-display), Georgia, serif;
+  --color-sidebar-ring: var(--ring);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-accent-foreground: var(--foreground);
+  --color-sidebar-accent: var(--muted);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar: var(--card);
+  --color-chart-5: var(--foreground);
+  --color-chart-4: var(--muted-foreground);
+  --color-chart-3: var(--primary);
+  --color-chart-2: var(--border);
+  --color-chart-1: var(--card);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Editorial is the default. Luxury and minimal override the same tokens. */
+:root,
+[data-theme="editorial"] {
+  color-scheme: light;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-outfit), "Segoe UI", sans-serif;
+  --background: #f3eee4;
+  --foreground: #1c1612;
+  --card: #faf6ef;
+  --card-foreground: #1c1612;
+  --popover: #faf6ef;
+  --popover-foreground: #1c1612;
+  --primary: #8e1d2c;
+  --primary-foreground: #fff8f4;
+  --secondary: #efe4d2;
+  --secondary-foreground: #1c1612;
+  --muted: #efe6d8;
+  --muted-foreground: #5c5146;
+  --accent: #efe4d2;
+  --accent-foreground: #1c1612;
+  --destructive: #8e1d2c;
+  --border: #ddcfbb;
+  --input: #ddcfbb;
+  --ring: #8e1d2c;
+  --radius: 0.35rem;
+}
+
+[data-theme="luxury"] {
+  color-scheme: dark;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-outfit), "Segoe UI", sans-serif;
+  --background: #0c0b0a;
+  --foreground: #f4ecdf;
+  --card: #161410;
+  --card-foreground: #f4ecdf;
+  --popover: #161410;
+  --popover-foreground: #f4ecdf;
+  --primary: #c6a15b;
+  --primary-foreground: #14110c;
+  --secondary: #241f19;
+  --secondary-foreground: #f4ecdf;
+  --muted: #221c16;
+  --muted-foreground: #b7a890;
+  --accent: #241f19;
+  --accent-foreground: #f4ecdf;
+  --destructive: #e0b4a8;
+  --border: #3a3228;
+  --input: #3a3228;
+  --ring: #c6a15b;
+  --radius: 0.15rem;
+}
+
+[data-theme="minimal"] {
+  color-scheme: light;
+  --font-display: var(--font-outfit), "Segoe UI", sans-serif;
+  --font-body: var(--font-outfit), "Segoe UI", sans-serif;
+  --background: #f7f7f5;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #efefec;
+  --secondary-foreground: #111111;
+  --muted: #f0f0ec;
+  --muted-foreground: #5a5a5a;
+  --accent: #efefec;
+  --accent-foreground: #111111;
+  --destructive: #8d1d1d;
+  --border: #e4e4e0;
+  --input: #e4e4e0;
+  --ring: #111111;
+  --radius: 0.7rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body), "Segoe UI", sans-serif;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 560;
+    letter-spacing: -0.035em;
+    line-height: 0.96;
+  }
+  [data-theme="luxury"] .display {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  [data-theme="minimal"] .display {
+    font-weight: 560;
+    letter-spacing: -0.045em;
+  }
+  .kicker {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 50;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    padding: 0.5rem 0.75rem;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+  .hairline {
+    border-color: var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

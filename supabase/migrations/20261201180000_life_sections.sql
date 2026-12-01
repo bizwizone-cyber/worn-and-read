@@ -83,4 +83,7 @@ begin
   end if;
 end $$;
 
+revoke insert, update, delete, truncate, references, trigger
+  on public.ambassadorships, public.meals, public.journeys
+  from anon, authenticated;
 grant select on public.ambassadorships, public.meals, public.journeys to anon, authenticated;
